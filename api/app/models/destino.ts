@@ -1,0 +1,14 @@
+import { BaseModel, column, hasMany } from '@adonisjs/lucid/orm'
+import Vuelo from './vuelo.js'
+import type { HasMany } from '@adonisjs/lucid/types/relations'
+
+export default class Destino extends BaseModel {
+  @column({ isPrimary: true })
+  declare coddestino: number
+
+  @column()
+  declare descripcion: string
+
+  @hasMany(() => Vuelo)
+  declare vuelos: HasMany<typeof Vuelo>
+}

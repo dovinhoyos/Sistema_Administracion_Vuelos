@@ -1,22 +1,17 @@
 import Vuelo from '#models/vuelo'
 import { vueloValidator } from '#validators/vuelo'
 import type { HttpContext } from '@adonisjs/core/http'
+import { randomBytes } from 'node:crypto'
 
-function generarCodigoVuelo(): string {
-  const chars = 'ABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789'
-  return Array.from({ length: 6 }, () =>
-    chars.charAt(Math.floor(Math.random() * chars.length))
-  ).join('')
-}
 export default class VuelosController {
   // Crear vuelo
   async store({ request, response }: HttpContext) {
     const payload = await request.validateUsing(vueloValidator)
 
-    let codvuelo = generarCodigoVuelo()
-    while (await Vuelo.find(codvuelo)) {
-      codvuelo = generarCodigoVuelo()
-    }
+    let codvuelo: string
+    do {
+      codvuelo = randomBytes(3).toString('hex').toUpperCase()
+    } while (await Vuelo.find(codvuelo))
 
     try {
       const vuelo = await Vuelo.create({ codvuelo, ...payload })

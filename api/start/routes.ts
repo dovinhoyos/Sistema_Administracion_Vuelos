@@ -4,6 +4,8 @@ import { middleware } from './kernel.js'
 const AuthController = () => import('#controllers/auth_controller')
 const VuelosController = () => import('#controllers/vuelos_controller')
 const PasajerosController = () => import('#controllers/pasajeros_controller')
+const DestinosController = () => import('#controllers/destinos_controller')
+const AerolineasController = () => import('#controllers/aerolineas_controller')
 
 router.post('dorado/login', [AuthController, 'login'])
 
@@ -18,6 +20,9 @@ router
     router.post('pasajeros/crear', [PasajerosController, 'store'])
     router.get('pasajeros/consultar/:codvuelo', [PasajerosController, 'showByVuelo'])
     router.delete('pasajeros/eliminar/:id', [PasajerosController, 'destroy'])
+
+    router.get('aerolineas/consultar', [AerolineasController, 'index'])
+    router.get('destinos/consultar', [DestinosController, 'index'])
   })
   .prefix('dorado')
   .use(middleware.auth())

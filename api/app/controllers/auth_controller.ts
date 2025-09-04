@@ -33,7 +33,6 @@ export default class AuthController {
 
   async logout({ request, response }: HttpContext) {
     const token = request.cookie('token')
-
     if (!token) {
       return response.badRequest({ message: 'Token no encontrado' })
     }

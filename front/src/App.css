@@ -1,0 +1,8 @@
+.btn{
+  background-color: black;
+  color: aliceblue;
+  border: 2px solid aquamarine;
+  border-radius: 5px;
+  padding: 5px;
+  cursor: pointer;
+}

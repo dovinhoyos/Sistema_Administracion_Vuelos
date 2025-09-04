@@ -1,4 +1,3 @@
-import { DateTime } from 'luxon'
 import { BaseModel, belongsTo, column } from '@adonisjs/lucid/orm'
 import type { BelongsTo } from '@adonisjs/lucid/types/relations'
 import Aerolinea from './aerolinea.js'
@@ -17,11 +16,11 @@ export default class Vuelo extends BaseModel {
   @column()
   declare salaabordaje: string
 
-  @column.dateTime()
-  declare horasalida: DateTime
+  @column()
+  declare horasalida: string
 
-  @column.dateTime()
-  declare horallegada: DateTime
+  @column()
+  declare horallegada: string
 
   @belongsTo(() => Aerolinea, { foreignKey: 'codaerolinea' })
   declare aerolinea: BelongsTo<typeof Aerolinea>

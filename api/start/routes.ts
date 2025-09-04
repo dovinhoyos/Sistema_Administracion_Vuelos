@@ -3,17 +3,21 @@ import { middleware } from './kernel.js'
 
 const AuthController = () => import('#controllers/auth_controller')
 const VuelosController = () => import('#controllers/vuelos_controller')
+const PasajerosController = () => import('#controllers/pasajeros_controller')
+
+router.post('dorado/login', [AuthController, 'login'])
 
 router
   .group(() => {
-    // 🔐 Autenticación
-    router.post('logout', [AuthController, 'logout']).use(middleware.auth())
-    router.post('register', [AuthController, 'register'])
-    router.post('login', [AuthController, 'login'])
+    router.post('logout', [AuthController, 'logout'])
 
-    // ✈️ Vuelos
-    router.post('vuelos/crear', [VuelosController, 'store']).use(middleware.auth())
-    router.get('vuelos/consultar', [VuelosController, 'index']).use(middleware.auth())
-    router.put('vuelos/editar/:codvuelo', [VuelosController, 'update']).use(middleware.auth())
+    router.post('vuelos/crear', [VuelosController, 'store'])
+    router.get('vuelos/consultar', [VuelosController, 'index'])
+    router.put('vuelos/editar/:codvuelo', [VuelosController, 'update'])
+
+    router.post('pasajeros/crear', [PasajerosController, 'store'])
+    router.get('pasajeros/consultar/:codvuelo', [PasajerosController, 'showByVuelo'])
+    router.delete('pasajeros/eliminar/:id', [PasajerosController, 'destroy'])
   })
   .prefix('dorado')
+  .use(middleware.auth())

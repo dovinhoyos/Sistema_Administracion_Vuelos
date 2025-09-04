@@ -1,5 +1,5 @@
 import type { HttpContext } from '@adonisjs/core/http'
-import { loginValidator, registerValidator } from '#validators/auth'
+import { loginValidator } from '#validators/auth'
 import Usuario from '#models/usuario'
 import jwt from 'jsonwebtoken'
 import env from '#start/env'
@@ -10,10 +10,11 @@ export default class AuthController {
 
     // Verificar credenciales con tu método existente
     const user = await Usuario.verifyCredentials(username, password)
+    console.log(user)
 
     // Generar token JWT
     const token = jwt.sign({ id: user.id, username: user.username }, env.get('JWT_SECRET'), {
-      expiresIn: env.get('JWT_EXPIRES_IN'),
+      expiresIn: '1h',
     })
 
     // Guardar token en DB
@@ -28,12 +29,6 @@ export default class AuthController {
     })
 
     return response.ok({ message: 'Autenticación exitosa', token })
-  }
-
-  async register({ request, response }: HttpContext) {
-    const payload = await request.validateUsing(registerValidator)
-    const user = await Usuario.create(payload)
-    return response.created(user)
   }
 
   async logout({ request, response }: HttpContext) {

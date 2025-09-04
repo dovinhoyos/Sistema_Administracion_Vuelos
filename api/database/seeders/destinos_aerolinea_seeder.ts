@@ -1,6 +1,7 @@
 import { BaseSeeder } from '@adonisjs/lucid/seeders'
 import Destino from '#models/destino'
 import Aerolinea from '#models/aerolinea'
+import Usuario from '#models/usuario'
 
 export default class DestinosAerolineasSeeder extends BaseSeeder {
   async run() {
@@ -22,5 +23,7 @@ export default class DestinosAerolineasSeeder extends BaseSeeder {
       { codaerolinea: 5, descripcion: 'Ultra Air' },
       { codaerolinea: 6, descripcion: 'EASYFLY' },
     ])
+
+    await Usuario.create({ username: 'administrador', password: 'administrador' })
   }
 }
